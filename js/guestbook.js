@@ -75,6 +75,13 @@
     if (open && !loaded) loadMessages();
   });
 
+  if (window.matchMedia('(min-width: 1025px)').matches) {
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Collapse anonymous messages');
+    content.hidden = false;
+    loadMessages();
+  }
+
   previousPage.addEventListener('click', () => {
     if (currentPage > 1) {
       currentPage -= 1;
