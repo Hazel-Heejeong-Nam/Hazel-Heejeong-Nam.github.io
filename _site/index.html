@@ -51,10 +51,10 @@
       <li><a href="#five">Talks</a></li>
       <li><a href="#three">Publications</a></li>
       <!-- <li><a href="#four">Videos</a></li> -->
-      <li><a href="#two">News</a></li>
+      <!-- <li><a href="#two">News</a></li> -->
       <li><a href="#six">Media</a></li>
       <li><a href="#seven">Misc</a></li>
-      <li><a href="https://drive.google.com/file/d/1FVrDlogZ5SxPKXyHubF2v-w3g04fBv6X/view?usp=sharing" target="_blank"
+      <li><a href="https://drive.google.com/file/d/1r9XeiNr4iL9pNgtLY0C0IQkfVfFo-PLR/view?usp=sharing" target="_blank"
           rel="noopener noreferrer">CV</a></li>
     </ul>
   </nav>
@@ -91,6 +91,7 @@
 
   <div id="wrapper">
     <aside id="right-rail" aria-label="Explore and guestbook">
+      <!-- Paper Map temporarily hidden.
       <section id="paper-constellation" class="constellation-panel" aria-labelledby="constellation-title">
         <div class="constellation-heading">
           <h2 id="constellation-title">Paper Map 🗺️</h2>
@@ -115,6 +116,7 @@
           <div class="constellation-paper-detail" aria-live="polite"></div>
         </div>
       </section>
+      -->
       <section id="anonymous-board" class="guestbook-panel" aria-labelledby="guestbook-title">
         <div class="constellation-heading">
           <h2 id="guestbook-title">Say hi anonymously!</h2>
@@ -247,10 +249,12 @@
             <table class="invisible talks-list">
               <tbody class="invisible">
 
-                <tr class="invisible" hidden>
+                <tr class="invisible" data-selected-talk data-selected-order="2">
                   <td>
-                    [Upcoming] Guest Lecture @ UPenn CIS6280,
-                    <span class="talk-date">Nov, 2026</span>
+                    Guest Lecture @ UPenn CIS6280,
+                    <span class="talk-date">Nov 24, 2026</span>
+                    <button type="button" class="talk-abstract-button"
+                      data-abstract-open="upenn-guest-lecture">Abstract</button>
                   </td>
                 </tr>
 
@@ -261,7 +265,7 @@
                   </td>
                 </tr>
 
-                <tr class="invisible" data-selected-talk data-selected-order="2">
+                <tr class="invisible" data-selected-talk data-selected-order="3">
                   <td>
                     Guest Lecture @ UPitts ECE3893,
                     <span class="talk-date">Nov 18, 2026</span>
@@ -270,7 +274,7 @@
                   </td>
                 </tr>
 
-                <tr class="invisible" data-selected-talk data-selected-order="3">
+                <tr class="invisible" data-selected-talk data-selected-order="4">
                   <td>
                     Guest Lecture @ Brown CSCI2952X,
                     <span class="talk-date">Oct 20th, 2026</span>
@@ -280,7 +284,7 @@
                 </tr>
 
 
-                <tr class="invisible" data-selected-talk data-selected-order="4">
+                <tr class="invisible" data-selected-talk data-selected-order="5">
                   <td>
                     Live AI Research Talk @ Ploutos,
                     <span class="talk-date">Jul 27th, 2026</span>
@@ -313,7 +317,7 @@
                 </tr>
 
 
-                <tr class="invisible" data-selected-talk data-selected-order="5">
+                <tr class="invisible" data-selected-talk data-selected-order="6">
                   <td>
                     Webinar @ POSTECH,
                     <span class="talk-date">Mar 18, 2026</span>
@@ -347,6 +351,19 @@
         </div>
       </section>
 
+      <dialog class="talk-abstract-dialog" id="upenn-guest-lecture" aria-labelledby="upenn-abstract-title">
+        <div class="talk-abstract-dialog-header">
+          <h3 id="upenn-abstract-title">Guest Lecture @ UPenn CIS6280</h3>
+          <button type="button" class="talk-abstract-close" data-abstract-close
+            aria-label="Close abstract">&times;</button>
+        </div>
+        <div class="talk-abstract-content">
+          <p>Speakers: Dr. Randall Balestriero, Heejeong Nam</p>
+          <p>Course website: <a href="https://jiataogu.me/cis6280-world-models/" target="_blank"
+              rel="noopener noreferrer">https://jiataogu.me/cis6280-world-models/</a></p>
+        </div>
+      </dialog>
+
       <dialog class="talk-abstract-dialog" id="upitts-guest-lecture" aria-labelledby="upitts-abstract-title">
         <div class="talk-abstract-dialog-header">
           <h3 id="upitts-abstract-title">Guest Lecture @ UPitts ECE3893</h3>
@@ -355,14 +372,46 @@
         </div>
         <div class="talk-abstract-content">
           <h4>TLDR</h4>
-          <p>At the heart of world models lies a fundamental question: what makes a learned representation useful beyond the objective it was trained on?</p>
-          <p>Video link: <a href="https://pitt.zoom.us/rec/share/1lui_XfLX_NQXmmWz7roQlKAS3hKtelQE3wha1kSepmLpN1lJ1x1PK8NSaZhnJJ1.pG2EaiASBpAFUhJQ" target="_blank" rel="noopener noreferrer">Watch the recording</a></p>
+          <p>At the heart of world models lies a fundamental question: what makes a learned representation useful beyond
+            the objective it was trained on?</p>
+          <p>Video link: <a
+              href="https://pitt.zoom.us/rec/share/1lui_XfLX_NQXmmWz7roQlKAS3hKtelQE3wha1kSepmLpN1lJ1x1PK8NSaZhnJJ1.pG2EaiASBpAFUhJQ"
+              target="_blank" rel="noopener noreferrer">Watch the recording</a></p>
           <h4>Abstract</h4>
-          <p>The first part of the talk focuses on backbone pretraining by maximizing pixel-level reconstruction quality, and particularly Masked Autoencoders (MAE). For this class of models, strong downstream performance often requires additional guidance in the form of fine-tuning or non-linear pooling. The talk explores whether this mismatch reflects downstream underdetermination: models with the same reconstruction loss can nevertheless express features with substantially different downstream utility. Experiments reveal substantial variation in linear-probe accuracy among checkpoints at matched reconstruction loss, with the variation generally increasing as reconstruction loss decreases. The talk provides a first-order local characterization of this phenomenon, proposing a classification-guided predictor--corrector traversal that improves or degrades downstream performance while keeping reconstruction loss nearly fixed. These results indicate that the reconstruction loss does not determine downstream representation quality and identify directions that reconstruction weakly constrains yet matter substantially for classification.</p>
-          <p>The second part of the talk is about compositional generalization of world models. Humans do not memorize every scene or transition to learn. Instead, we form reusable concepts and knowledge from observation, such as how actions move an agent in different directions or how rigid objects can interact and push one another. Once such knowledge is learned, it becomes much easier to reason about a slightly different goal or to think about counterfactual situations without relearning the environment from scratch. This raises a natural question: can world models do the same? This talk focuses on two related questions: whether world models truly learn the underlying dynamics of the environment, and how models can be encouraged to learn dynamics that are more reusable and generalizable.</p>
+          <p>The first part of the talk focuses on backbone pretraining by maximizing pixel-level reconstruction
+            quality, and particularly Masked Autoencoders (MAE). For this class of models, strong downstream performance
+            often requires additional guidance in the form of fine-tuning or non-linear pooling. The talk explores
+            whether this mismatch reflects downstream underdetermination: models with the same reconstruction loss can
+            nevertheless express features with substantially different downstream utility. Experiments reveal
+            substantial variation in linear-probe accuracy among checkpoints at matched reconstruction loss, with the
+            variation generally increasing as reconstruction loss decreases. The talk provides a first-order local
+            characterization of this phenomenon, proposing a classification-guided predictor--corrector traversal that
+            improves or degrades downstream performance while keeping reconstruction loss nearly fixed. These results
+            indicate that the reconstruction loss does not determine downstream representation quality and identify
+            directions that reconstruction weakly constrains yet matter substantially for classification.</p>
+          <p>The second part of the talk is about compositional generalization of world models. Humans do not memorize
+            every scene or transition to learn. Instead, we form reusable concepts and knowledge from observation, such
+            as how actions move an agent in different directions or how rigid objects can interact and push one another.
+            Once such knowledge is learned, it becomes much easier to reason about a slightly different goal or to think
+            about counterfactual situations without relearning the environment from scratch. This raises a natural
+            question: can world models do the same? This talk focuses on two related questions: whether world models
+            truly learn the underlying dynamics of the environment, and how models can be encouraged to learn dynamics
+            that are more reusable and generalizable.</p>
           <h4>Speakers’ Biographical Sketch</h4>
-          <p>Matteo Gamba is a postdoctoral fellow at Brown University, working on the theory of self-supervised learning and joint-embedding architecture world models, with focus on characterizing their geometry and robustness properties. His research is centered on developing geometry-informed interpretable approaches to ensure world models can be reliably and safely deployed in high impact applications. Matteo obtained his Ph.D in Computer Science in 2025 from KTH in Stockholm, Sweden. His doctoral thesis provided a characterization of emerging robustness in supervised and self-supervised learning in terms of the geometry of ReLU-based neural networks. Matteo holds a MSc degree in Computer Science from KTH and a BSc in Mathematics from the University of Turin, Italy.</p>
-          <p>Hazel (Heejeong) Nam is a graduate student in Computer Science at Brown University and a Fulbright Scholar, working closely with Randall Balestriero and David Klindt. Her research focuses on world models, representation learning, causality, and compositionality, with the broader goal of enabling more human-like visual perception and reasoning. Her work on JEPA and world models has also been featured in a guest lecture for Stanford CS25. Hazel previously worked as an AI researcher at Boeing and obtained her BSc in Electrical and Electronic Engineering from Yonsei University, South Korea.</p>
+          <p>Matteo Gamba is a postdoctoral fellow at Brown University, working on the theory of self-supervised
+            learning and joint-embedding architecture world models, with focus on characterizing their geometry and
+            robustness properties. His research is centered on developing geometry-informed interpretable approaches to
+            ensure world models can be reliably and safely deployed in high impact applications. Matteo obtained his
+            Ph.D in Computer Science in 2025 from KTH in Stockholm, Sweden. His doctoral thesis provided a
+            characterization of emerging robustness in supervised and self-supervised learning in terms of the geometry
+            of ReLU-based neural networks. Matteo holds a MSc degree in Computer Science from KTH and a BSc in
+            Mathematics from the University of Turin, Italy.</p>
+          <p>Hazel (Heejeong) Nam is a graduate student in Computer Science at Brown University and a Fulbright Scholar,
+            working closely with Randall Balestriero and David Klindt. Her research focuses on world models,
+            representation learning, causality, and compositionality, with the broader goal of enabling more human-like
+            visual perception and reasoning. Her work on JEPA and world models has also been featured in a guest lecture
+            for Stanford CS25. Hazel previously worked as an AI researcher at Boeing and obtained her BSc in Electrical
+            and Electronic Engineering from Yonsei University, South Korea.</p>
         </div>
       </dialog>
 
@@ -667,7 +716,7 @@
       </section> 
 -->
       <!-- News -->
-      <section id="two">
+      <!-- <section id="two">
         <div class="container">
           <header class="major">
             <h3>News</h3>
@@ -751,7 +800,7 @@
                   <td style="width:15%">Jun. 2024</td>
                   <td>
                     I started research collaboration @ <a href="https://www.sanghacklee.me/">Causality Lab</a> (SNU).
-                    <!-- @ <a href="https://en.snu.ac.kr/">SNU</a> -->
+                    @ <a href="https://en.snu.ac.kr/">SNU</a>
                   </td>
                 </tr>
                 <tr>
@@ -768,13 +817,13 @@
                     <a href="https://2024.ieeeicassp.org/">ICASSP</a> 2024
                   </td>
                 </tr>
-                <!-- <tr>
+                <tr>
                   <td style="width:15%">Nov. 2023</td>
                   <td>
                     Presented "Disentangled Representation Learning" @
                     <a href="https://www.linkedin.com/in/yai-yonsei-578022238/?originalSubdomain=kr">YAI</a>.
                   </td>
-                </tr> -->
+                </tr>
                 <tr>
                   <td style="width:15%">Oct. 2023</td>
                   <td>
@@ -789,13 +838,13 @@
                     <a href="https://nips.cc/">NeurIPS 2023</a> Volunteer.
                   </td>
                 </tr>
-                <!-- <tr>
+                <tr>
                   <td style="width:15%">Sep. 2023</td>
                   <td>
                     Presented "Enhanced Open Set Recognition via Disentangled Representation Learning" @ 4th Korea
                     Artificial Intelligence Conference.
                   </td>
-                </tr> -->
+                </tr>
                 <tr>
                   <td style="width:15%">Sep. 2023</td>
                   <td>
@@ -827,7 +876,7 @@
             </table>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <section id="six">
         <div class="container">
